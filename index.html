@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Marca - Dr. Antônio Falcão</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #0F1D36;
+            --page-width: 297mm;
+            --page-height: 210mm;
+            --content-padding: 10%; /* 10% em cada lado = 20% total de borda livre */
+        }
+        
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #1a1a1a;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Layout de Visualização Web */
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .page-board {
+            width: var(--page-width);
+            height: var(--page-height);
+            background: white;
+            box-shadow: 0 20px 60px -15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .board-inner {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            padding: var(--content-padding);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Ajustes Mobile para visualização */
+        @media (max-width: 300mm) {
+            .page-board {
+                width: 95vw;
+                height: 67vw; /* Mantém proporção A4 */
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Estilos de Impressão / PDF */
+        @media print {
+            body {
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-container {
+                padding: 0 !important;
+                display: block !important;
+            }
+            .page-board {
+                width: 297mm !important; 
+                height: 210mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                page-break-after: always !important;
+                page-break-inside: avoid !important;
+                box-shadow: none !important;
+                border: none !important;
+                display: flex !important;
+            }
+            .board-inner {
+                padding: var(--content-padding) !important;
+            }
+            @page {
+                size: A4 landscape;
+                margin: 0;
+            }
+        }
+
+        .font-serif-brand { font-family: 'Playfair Display', serif; }
+        .font-sans-brand { font-family: 'Montserrat', sans-serif; }
+        
+        .image-slot {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #f8fafc;
+            border: 1px solid #edf2f7;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .image-slot:hover {
+            background: #f1f5f9;
+        }
+
+        .image-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .reveal-anim {
+            animation: reveal 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbar Premium */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f0f2f5; }
+        ::-webkit-scrollbar-thumb { background: #0F1D36; border-radius: 10px; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+  }
+}
+</script>
+</head>
+<body class="font-sans-brand">
+    <div id="root"></div>
+</body>
+</html>
